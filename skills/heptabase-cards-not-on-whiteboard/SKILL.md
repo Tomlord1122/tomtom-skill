@@ -29,6 +29,7 @@ When the user asks for human-written cards that are not on a whiteboard, do not 
 3. Do not parse a truncated tool result. Call the CLI from a script, `json.loads` the full stdout, and print only the summary. One card can sit on several boards; count unique ids.
 4. `whiteboard cards` returns placed card instances (`cardInstance`, `pdfCardInstance`, `videoCardInstance`, and other `*CardInstance` types). It does not list whiteboard shortcuts, sections, or connections. A nested whiteboard is its own board in `whiteboard list`; scanning every board already covers cards placed only on a child board.
 5. Ignore rows with no `cardId`. Do not treat `whiteboardObjectId` as the library card id.
+6. `whiteboard cards` misses mind-map card nodes. Also run `heptabase whiteboard read <whiteboardId> --mode structure`, keep every `mindMap` id, then `heptabase object read mindMap <mindMapId>` and add every card-node `cardId` to the placed set. The manual says a card node can point at a note without a separate card placement. That note is still on the whiteboard. On 2026-11-18, seven notes inside mind map "AI 深度學習法" on whiteboard "♾️ Life" were absent from `whiteboard cards` and looked unplaced. Do not report a mind-map card node as missing from whiteboards.
 
 ## 3. Exclude journals, then subtract living-course citations
 
